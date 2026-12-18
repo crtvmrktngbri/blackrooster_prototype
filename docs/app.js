@@ -81,6 +81,21 @@ function startTools(root) {
 $("#toolGrid").innerHTML = RESOURCES.filter(r => r.type === "tool").map(r => toolBox(r)).join("");
 startTools($("#toolGrid"));
 
+/* ---------- life stages ---------- */
+$("#stageGrid").innerHTML = LIFE.map(l => `<a class="stage-card" href="#/${l.id}"><img src="${PHOTOS[l.photo].src}" alt="" loading="lazy"><span class="stage-txt"><h3>${safe(l.title)}</h3><span>${safe(l.age)}</span></span></a>`).join("");
+const points = list => `<ul>${list.map(x => `<li>${safe(x)}</li>`).join("")}</ul>`;
+function readStage(l) {
+  const m = MODULES.find(x => x.id === l.module), rel = RESOURCES.filter(r => r.stage === l.stage);
+  $("#pageRead").innerHTML = `<header class="read-head"><div class="read-title">
+      <a class="back" href="#stages">Back to Life Stages</a><div><span class="kind">${safe(l.age)}</span></div><h1>${safe(l.title)}</h1><p>${safe(l.intro)}</p></div><div class="read-photo"><img class="photo" src="${PHOTOS[l.photo].src}" alt=""></div></header>
+    <nav class="stage-nav" aria-label="Life stages">${LIFE.map(x => `<a href="#/${x.id}"${x === l ? ' aria-current="page"' : ""}>${safe(x.title)}</a>`).join("")}</nav>
+    <p class="goal"><b>Goal:</b> ${safe(l.goal)}</p>
+    ${l.blocks.map(([t, p, d, list]) => `<section class="split"><img src="${PHOTOS[p].src}" alt="" loading="lazy"><div><h2>${safe(t)}</h2><p>${safe(d)}</p>${points(list)}</div></section>`).join("")}
+    <section class="stage-check"><div><h2>Daily checklist</h2>${points(l.daily)}</div><div><h2>Bantayan ito</h2>${points(l.watch)}</div></section>
+    <section class="stage-more"><div class="edu-link"><div><h2>Gusto mo pang matuto?</h2><p>NGZSA ${safe(moduleNo(m))}: ${safe(m.title)}</p></div><a class="btn" href="#/${m.id}">Tingnan ang module</a></div>
+      <h2>Resources para sa stage na ito</h2><div class="grid">${rel.map(r => card(r)).join("")}</div></section>`;
+}
+
 /* ---------- academy ---------- */
 $("#acCount").textContent = `${MODULES.length} modules, ${MODULES.reduce((n, m) => n + m.pages, 0)} pages`;
 const moduleNo = m => m.no === "Intro" ? "Intro" : "Module " + m.no;
@@ -127,7 +142,7 @@ sendForm($("#linkForm"), "links", "Kung active ang subscription ng email na iyan
 
 function readModule(m) {
   $("#pageRead").innerHTML = `<header class="read-head plain"><div class="read-title book-head"><img src="${m.cover}" alt="Cover ng ${safe(m.title)}" width="440" height="660"><div>
-      <a class="back" href="#academy">Back to NGZSA</a><div><span class="kind">${safe(moduleNo(m))}, PDF, ${m.pages} pages, ${m.mb} MB</span></div><h1>${safe(m.title)}</h1><p>${safe(m.intro)}</p>
+      <a class="back" href="#academy">Back to Education</a><div><span class="kind">${safe(moduleNo(m))}, PDF, ${m.pages} pages, ${m.mb} MB</span></div><h1>${safe(m.title)}</h1><p>${safe(m.intro)}</p>
       ${m.file ? `<a class="btn" href="${encodeURI(m.file)}" target="_blank" rel="noopener">Basahin ang PDF</a>` : `<a class="btn" href="#subscribe">${lockIcon}Mag-subscribe para mabasa</a>`}</div></div></header>
     <div class="read-body"><section><h2>Ano ang nasa module na ito</h2><ul>${m.topics.map(t => `<li>${safe(t)}</li>`).join("")}</ul></section>
       ${m.file ? "" : `<p class="note">Subscriber ka na? Buksan ang link na sinend namin sa email mo.</p>`}
@@ -162,11 +177,11 @@ function credits() {
 let wasReading = false;
 function route() {
   const m = location.hash.match(/^#\/(.+)/);
-  const r = m && (m[1] === "credits" ? { credits: true, title: "Photo credits" } : [...RESOURCES, ...MODULES].find(x => x.id === m[1]));
+  const r = m && (m[1] === "credits" ? { credits: true, title: "Photo credits" } : [...RESOURCES, ...MODULES, ...LIFE].find(x => x.id === m[1]));
   $("#pageHome").hidden = !!r; $("#pageRead").hidden = !r;
   document.title = r ? `${r.title} | Black Rooster` : "Black Rooster Learning Center";
   closeMenu();
-  if (r) { r.credits ? credits() : MODULES.includes(r) ? readModule(r) : read(r); scrollTo({ top: 0, behavior: "instant" }); }
+  if (r) { r.credits ? credits() : MODULES.includes(r) ? readModule(r) : LIFE.includes(r) ? readStage(r) : read(r); scrollTo({ top: 0, behavior: "instant" }); }
   else if (wasReading) { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); (t || document.body).scrollIntoView({ behavior: "instant" }); }
   wasReading = !!r;
 }

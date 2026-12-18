@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -22,10 +22,11 @@
   </a>
   <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main menu">
+    <a href="#stages">Life Stages</a>
     <a href="#featured">Featured</a>
     <a href="#library">Library</a>
     <a href="#tools">Tools</a>
-    <a href="#academy">NGZSA</a>
+    <a href="#academy">Education</a>
     <a href="#about">About us</a>
   </nav>
 </header>
@@ -38,11 +39,16 @@
         <p class="lead">Matuto, mag-practice at mag-level up sa pag-aalaga ng gamefowl. Free guides, posters at calculators para sa bawat kabayan na breeder.</p>
         <p class="bida">Dito <b>IKAW</b> ang Bida!</p>
         <div class="row">
-          <a class="btn" href="#library">I-explore ang library</a>
-          <a class="btn line" href="#tools">I-try ang tools</a>
+          <a class="btn" href="#stages">Pumili ng life stage</a>
+          <a class="btn line" href="#academy">Mag-aral sa NGZSA</a>
         </div>
       </div>
       <img class="hero-photo" src="assets/photos/hero.jpg" alt="Itim na tandang na pula ang palong" width="1280" height="1175">
+    </section>
+
+    <section class="stages" id="stages">
+      <h2 class="band">Life Stages <span>Tamang alaga sa bawat edad ng manok</span></h2>
+      <div class="stage-grid" id="stageGrid"></div>
     </section>
 
     <section class="featured" id="featured">
@@ -76,10 +82,11 @@
     </section>
 
     <section class="academy" id="academy">
+      <h2 class="band">Education <span>Mag-aral kasama ang NGZSA</span></h2>
       <div class="ac-head">
         <img src="assets/modules/cover.jpg" alt="Cover ng NGZSA modules" width="821" height="1231" loading="lazy">
         <div>
-          <h2>National Gamefowl Zootechnics &amp; Stockmanship Academy</h2>
+          <h3>National Gamefowl Zootechnics &amp; Stockmanship Academy</h3>
           <p>Mas malalim na learning mula sa Black Rooster: <span id="acCount"></span>, nasa English. Free ang Intro. Para sa subscribers ang iba.</p>
           <div class="row"><a class="btn dark" href="#subscribe">Mag-subscribe</a><a class="btn ghost" href="#/module-intro">Basahin ang free Intro</a></div>
         </div>
@@ -130,9 +137,10 @@
   <p class="fine">© <span id="yr"></span> Black Rooster Inc.</p>
 </footer>
 
-<script src="data.js?v=8"></script>
-<script src="photos.js?v=8"></script>
-<script src="academy.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="photos.js?v=9"></script>
+<script src="stages.js?v=9"></script>
+<script src="academy.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
