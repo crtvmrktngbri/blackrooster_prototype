@@ -96,6 +96,26 @@ function readStage(l) {
       <h2>Resources para sa stage na ito</h2><div class="grid">${rel.map(r => card(r)).join("")}</div></section>`;
 }
 
+/* ---------- products ---------- */
+const productPic = p => `assets/products/${p.id.slice(2)}.jpg`;
+const productCard = p => `<a class="product" href="#/${p.id}"><img src="${productPic(p)}" alt="" width="660" height="880" loading="lazy"><span class="product-txt"><span class="kind">${safe(PRODUCT_CATS[p.cat])}</span><h3>${safe(p.title)}</h3><span>${safe(p.tag)}</span></span></a>`;
+$("#productCats").innerHTML = [["all", "All"], ...Object.entries(PRODUCT_CATS)].map(([k, v]) => `<button type="button" data-c="${k}">${v}</button>`).join("");
+function drawProducts(c) {
+  $("#productGrid").innerHTML = PRODUCTS.filter(p => c === "all" || p.cat === c).map(productCard).join("");
+  document.querySelectorAll("#productCats button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+}
+$("#productCats").onclick = e => { const b = e.target.closest("button"); if (b) drawProducts(b.dataset.c); };
+drawProducts("all");
+function readProduct(p) {
+  const more = [...PRODUCTS.filter(x => x !== p && x.cat === p.cat), ...PRODUCTS.filter(x => x.cat !== p.cat)].slice(0, 4);
+  $("#pageRead").innerHTML = `<div class="product-page"><img src="${productPic(p)}" alt="${safe(p.title)}" width="660" height="880"><div>
+      <a class="back" href="#products">Back to Products</a><div><span class="kind">${safe(PRODUCT_CATS[p.cat])}</span></div><h1>${safe(p.title)}</h1><p class="product-tag">${safe(p.tag)}${p.size ? `, ${safe(p.size)}` : ""}</p>
+      <p>${safe(p.intro)}</p>${points(p.points)}
+      <a class="btn" href="#contact">Magtanong o umorder</a>
+      ${p.cat === "gear" ? "" : '<p class="product-note">Sundin ang directions at dosage sa label. Hindi ito gamot o kapalit ng advice ng vet.</p>'}</div></div>
+    <section class="product-more"><h2>Iba pang products</h2><div class="product-grid">${more.map(productCard).join("")}</div></section>`;
+}
+
 /* ---------- academy ---------- */
 $("#acCount").textContent = `${MODULES.length} modules, ${MODULES.reduce((n, m) => n + m.pages, 0)} pages`;
 const moduleNo = m => m.no === "Intro" ? "Intro" : "Module " + m.no;
@@ -177,11 +197,11 @@ function credits() {
 let wasReading = false;
 function route() {
   const m = location.hash.match(/^#\/(.+)/);
-  const r = m && (m[1] === "credits" ? { credits: true, title: "Photo credits" } : [...RESOURCES, ...MODULES, ...LIFE].find(x => x.id === m[1]));
+  const r = m && (m[1] === "credits" ? { credits: true, title: "Photo credits" } : [...RESOURCES, ...MODULES, ...LIFE, ...PRODUCTS].find(x => x.id === m[1]));
   $("#pageHome").hidden = !!r; $("#pageRead").hidden = !r;
   document.title = r ? `${r.title} | Black Rooster` : "Black Rooster Learning Center";
   closeMenu();
-  if (r) { r.credits ? credits() : MODULES.includes(r) ? readModule(r) : LIFE.includes(r) ? readStage(r) : read(r); scrollTo({ top: 0, behavior: "instant" }); }
+  if (r) { r.credits ? credits() : MODULES.includes(r) ? readModule(r) : LIFE.includes(r) ? readStage(r) : PRODUCTS.includes(r) ? readProduct(r) : read(r); scrollTo({ top: 0, behavior: "instant" }); }
   else if (wasReading) { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); (t || document.body).scrollIntoView({ behavior: "instant" }); }
   wasReading = !!r;
 }
