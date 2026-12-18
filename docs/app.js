@@ -81,6 +81,58 @@ function startTools(root) {
 $("#toolGrid").innerHTML = RESOURCES.filter(r => r.type === "tool").map(r => toolBox(r)).join("");
 startTools($("#toolGrid"));
 
+/* ---------- academy ---------- */
+$("#acCount").textContent = `${MODULES.length} module, ${MODULES.reduce((n, m) => n + m.pages, 0)} pahina`;
+$("#modules").innerHTML = MODULES.map(m => `<a href="#/${m.id}"><span class="no">${m.no}</span><span class="what"><h3>${safe(m.title)}</h3><span>${safe(m.intro)}</span></span><span class="pp">${m.pages} pahina</span><span class="tagged ${m.file ? "free" : ""}">${m.file ? "Libre" : "Subscriber"}</span></a>`).join("");
+
+const messageFB = `<a class="btn dark" href="${FB}" target="_blank" rel="noopener">Mag-message sa Facebook</a>`;
+$("#subBox").innerHTML = !SUBSCRIBE_URL ? `<h3>Mag-subscribe sa Facebook</h3><p>I-message ang Black Rooster team at ibigay ang pangalan at Gmail mo para ma-activate ang access.</p>${messageFB}` : `
+  <form id="subForm">
+    <label class="field">Pangalan<input name="name" autocomplete="name" maxlength="80" required></label>
+    <label class="field">Email (Gmail o Google account)<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+    <label class="field">Contact number (hindi kailangan)<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+    <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="consent" required><span>Pumapayag akong gamitin ng Black Rooster ang impormasyong ito para sa subscription ko.</span></label>
+    <button class="btn dark">Ipadala ang request</button>
+    <p class="status" role="status"></p>
+  </form>
+  <details><summary>Subscriber na ako, ipadala ulit ang link</summary>
+    <form id="linkForm">
+      <label class="field">Email ng subscription<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+      <button class="btn ghost">Ipadala ang link</button>
+      <p class="status" role="status"></p>
+    </form>
+  </details>`;
+function sendForm(form, action, done) {
+  if (!form) return;
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const button = form.querySelector("button"), status = form.querySelector(".status");
+    button.disabled = true; status.textContent = "Ipinapadala...";
+    try {
+      // text/plain para hindi na kailangan ng CORS preflight, na hindi sinusuportahan ng Apps Script
+      const res = await fetch(SUBSCRIBE_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action, ...Object.fromEntries(new FormData(form)) }) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error);
+      form.reset(); status.textContent = done;
+    } catch (err) {
+      status.textContent = err.message === "invalid" ? "Suriin ang pangalan at email, saka subukan ulit." : "Hindi naipadala. Subukan ulit, o mag-message sa aming Facebook page.";
+    }
+    button.disabled = false;
+  };
+}
+sendForm($("#subForm"), "subscribe", "Natanggap na ang request mo. Hintayin ang email mula sa Black Rooster.");
+sendForm($("#linkForm"), "links", "Kung active ang subscription ng email na iyan, darating ang link sa inbox mo.");
+
+function readModule(m) {
+  $("#pageRead").innerHTML = `<header class="read-head"><div class="read-title">
+      <a class="back" href="#academy">Bumalik sa Academy</a><div><span class="kind">${m.no === "Intro" ? "Intro" : "Module " + m.no}, ${m.pages} pahina</span></div><h1>${safe(m.title)}</h1><p>${safe(m.intro)}</p></div>
+      <div class="read-photo module-cover"><img src="assets/modules/cover.jpg" alt=""></div></header>
+    <div class="read-body"><section><h2>Mga paksa</h2><ul>${m.topics.map(t => `<li>${safe(t)}</li>`).join("")}</ul></section>
+      ${m.file ? `<a class="btn dark" href="${encodeURI(m.file)}" target="_blank" rel="noopener">Buksan ang PDF</a>` : `<div class="locked"><h2>Para sa mga subscriber ang module na ito</h2><p>Mag-subscribe para mabasa ang buong ${m.pages} pahina. Kung subscriber ka na, buksan ang link na ipinadala sa email mo.</p><a class="btn" href="#subscribe">Mag-subscribe</a></div>`}
+    </div>`;
+}
+
 /* ---------- babasahin ---------- */
 function read(r) {
   const poster = r.type === "poster", tag = poster ? "ol" : "ul";
@@ -109,11 +161,11 @@ function credits() {
 let wasReading = false;
 function route() {
   const m = location.hash.match(/^#\/(.+)/);
-  const r = m && (m[1] === "credits" ? { credits: true, title: "Credits ng mga litrato" } : RESOURCES.find(x => x.id === m[1]));
+  const r = m && (m[1] === "credits" ? { credits: true, title: "Credits ng mga litrato" } : [...RESOURCES, ...MODULES].find(x => x.id === m[1]));
   $("#pageHome").hidden = !!r; $("#pageRead").hidden = !r;
   document.title = r ? `${r.title} | Black Rooster` : "Black Rooster Learning Center";
   closeMenu();
-  if (r) { r.credits ? credits() : read(r); scrollTo({ top: 0, behavior: "instant" }); }
+  if (r) { r.credits ? credits() : MODULES.includes(r) ? readModule(r) : read(r); scrollTo({ top: 0, behavior: "instant" }); }
   else if (wasReading) { const t = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); (t || document.body).scrollIntoView({ behavior: "instant" }); }
   wasReading = !!r;
 }
