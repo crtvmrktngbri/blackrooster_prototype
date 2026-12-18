@@ -87,8 +87,7 @@ const moduleNo = m => m.no === "Intro" ? "Intro" : "Module " + m.no;
 const lockIcon = '<svg class="lock-icon" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 8h14v10H1z" fill="currentColor"/></svg>';
 $("#modules").innerHTML = MODULES.map(m => `<a href="#/${m.id}"><span class="no">${m.no}</span><span class="what"><h3>${safe(m.title)}</h3><span>${safe(m.intro)}</span></span><span class="pp">${m.pages} pages</span><span class="tagged ${m.file ? "free" : ""}">${m.file ? "Free" : "Subscriber"}</span></a>`).join("");
 
-const messageFB = `<a class="btn dark" href="${FB}" target="_blank" rel="noopener">Message us sa Facebook</a>`;
-$("#subBox").innerHTML = !SUBSCRIBE_URL ? `<h3>Mag-subscribe via Facebook</h3><p>I-message ang Black Rooster team at i-send ang name at Gmail mo para ma-activate ang access.</p>${messageFB}` : `
+$("#subBox").innerHTML = !SUBSCRIBE_URL ? `<h3>Paano mag-subscribe</h3><p>I-send ang name at Gmail mo sa Black Rooster team gamit ang <a href="#contact">button sa pinakababa</a> ng page na ito. Ia-activate namin ang access mo.</p>` : `
   <form id="subForm">
     <label class="field">Name<input name="name" autocomplete="name" maxlength="80" required></label>
     <label class="field">Email (Gmail o Google account)<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
