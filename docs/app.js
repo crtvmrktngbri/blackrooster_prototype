@@ -82,8 +82,13 @@ $("#toolGrid").innerHTML = RESOURCES.filter(r => r.type === "tool").map(r => too
 startTools($("#toolGrid"));
 
 /* ---------- academy ---------- */
-$("#acCount").textContent = `${MODULES.length} module, ${MODULES.reduce((n, m) => n + m.pages, 0)} pahina`;
-$("#modules").innerHTML = MODULES.map(m => `<a href="#/${m.id}"><span class="no">${m.no}</span><span class="what"><h3>${safe(m.title)}</h3><span>${safe(m.intro)}</span></span><span class="pp">${m.pages} pahina</span><span class="tagged ${m.file ? "free" : ""}">${m.file ? "Libre" : "Subscriber"}</span></a>`).join("");
+$("#acCount").textContent = `${MODULES.length} PDF, ${MODULES.reduce((n, m) => n + m.pages, 0)} pahina`;
+const moduleNo = m => m.no === "Intro" ? "Intro" : "Module " + m.no;
+const pdfIcon = '<svg class="pdf-icon" viewBox="0 0 40 50" aria-hidden="true"><path d="M2 2h25l11 11v35H2z" fill="#fff" stroke="#1b191a" stroke-width="2"/><path d="M27 2v11h11" fill="none" stroke="#1b191a" stroke-width="2"/><path d="M2 25h36v15H2z" fill="#b3261e"/><text x="20" y="36.500" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PDF</text></svg>';
+const lockIcon = '<svg class="lock-icon" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 8h14v10H1z" fill="currentColor"/></svg>';
+const viewer = m => `<div class="viewer-bar"><b>${safe(moduleNo(m))}: ${safe(m.title)}</b><a href="${encodeURI(m.file)}" target="_blank" rel="noopener">Buksan nang buo</a></div><iframe src="${encodeURI(m.file)}#navpanes=0&view=FitH" title="PDF: ${safe(m.title)}" loading="lazy"></iframe>`;
+$("#modules").innerHTML = MODULES.map(m => `<a href="#/${m.id}">${pdfIcon}<span class="what"><h3>${safe(moduleNo(m))}: ${safe(m.title)}</h3><span>PDF, ${m.pages} pahina, ${m.mb} MB</span></span><span class="tagged ${m.file ? "free" : ""}">${m.file ? "Basahin" : lockIcon + "Subscriber"}</span></a>`).join("");
+$("#viewer").innerHTML = viewer(MODULES.find(m => m.file));
 
 const messageFB = `<a class="btn dark" href="${FB}" target="_blank" rel="noopener">Mag-message sa Facebook</a>`;
 $("#subBox").innerHTML = !SUBSCRIBE_URL ? `<h3>Mag-subscribe sa Facebook</h3><p>I-message ang Black Rooster team at ibigay ang pangalan at Gmail mo para ma-activate ang access.</p>${messageFB}` : `
@@ -125,11 +130,11 @@ sendForm($("#subForm"), "subscribe", "Natanggap na ang request mo. Hintayin ang 
 sendForm($("#linkForm"), "links", "Kung active ang subscription ng email na iyan, darating ang link sa inbox mo.");
 
 function readModule(m) {
-  $("#pageRead").innerHTML = `<header class="read-head"><div class="read-title">
-      <a class="back" href="#academy">Bumalik sa Academy</a><div><span class="kind">${m.no === "Intro" ? "Intro" : "Module " + m.no}, ${m.pages} pahina</span></div><h1>${safe(m.title)}</h1><p>${safe(m.intro)}</p></div>
-      <div class="read-photo module-cover"><img src="assets/modules/cover.jpg" alt=""></div></header>
-    <div class="read-body"><section><h2>Mga paksa</h2><ul>${m.topics.map(t => `<li>${safe(t)}</li>`).join("")}</ul></section>
-      ${m.file ? `<a class="btn dark" href="${encodeURI(m.file)}" target="_blank" rel="noopener">Buksan ang PDF</a>` : `<div class="locked"><h2>Para sa mga subscriber ang module na ito</h2><p>Mag-subscribe para mabasa ang buong ${m.pages} pahina. Kung subscriber ka na, buksan ang link na ipinadala sa email mo.</p><a class="btn" href="#subscribe">Mag-subscribe</a></div>`}
+  $("#pageRead").innerHTML = `<header class="read-head plain"><div class="read-title">
+      <a class="back" href="#academy">Bumalik sa NGZSA</a><div><span class="kind">${safe(moduleNo(m))}, PDF, ${m.pages} pahina, ${m.mb} MB</span></div><h1>${safe(m.title)}</h1><p>${safe(m.intro)}</p></div></header>
+    <div class="read-body module">
+      ${m.file ? `<a class="btn dark open-pdf" href="${encodeURI(m.file)}" target="_blank" rel="noopener">Buksan ang PDF</a><div class="viewer">${viewer(m)}</div>` : `<div class="locked">${lockIcon}<h2>Naka-lock ang PDF na ito</h2><p>Mag-subscribe para mabasa ang buong ${m.pages} pahina. Kung subscriber ka na, buksan ang link na ipinadala sa email mo.</p><a class="btn" href="#subscribe">Mag-subscribe</a></div>`}
+      <section><h2>Laman ng PDF</h2><ul>${m.topics.map(t => `<li>${safe(t)}</li>`).join("")}</ul></section>
     </div>`;
 }
 
