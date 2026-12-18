@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Rooster Learning Center</title>
-<meta name="description" content="Mga gabay, artikulo, poster at calculator para sa pag-aalaga ng gamefowl, mula sa Black Rooster.">
+<meta name="description" content="Free guides, articles, posters at calculators para sa pag-aalaga ng gamefowl, from Black Rooster.">
 <meta name="theme-color" content="#1B191A">
 <link rel="icon" href="assets/shield.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Laktawan papunta sa laman</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <a class="logo" href="#home" aria-label="Black Rooster, home">
@@ -21,13 +21,13 @@
     <img class="word" src="assets/wordmark.png" alt="Black Rooster" width="1532" height="500">
   </a>
   <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Pangunahing menu">
+  <nav id="nav" aria-label="Main menu">
     <a href="#featured">Featured</a>
-    <a href="#library">Library</a>
     <a href="#academy">NGZSA</a>
+    <a href="#library">Library</a>
     <a href="#tools">Tools</a>
-    <a href="#about">Tungkol sa amin</a>
-    <a class="pill" href="https://www.facebook.com/blackroosterinc" target="_blank" rel="noopener">Mag-message</a>
+    <a href="#about">About us</a>
+    <a class="pill" href="https://www.facebook.com/blackroosterinc" target="_blank" rel="noopener">Message us</a>
   </nav>
 </header>
 
@@ -36,11 +36,11 @@
     <section class="hero" id="home">
       <div class="hero-text">
         <h1>Learning Center</h1>
-        <p class="lead">Matuto, magsanay at gumaling sa pag-aalaga ng gamefowl. Libreng mga gabay, poster at calculator para sa bawat kabayang nag-aalaga.</p>
+        <p class="lead">Matuto, mag-practice at mag-level up sa pag-aalaga ng gamefowl. Free guides, posters at calculators para sa bawat kabayan na breeder.</p>
         <p class="bida">Dito <b>IKAW</b> ang Bida!</p>
         <div class="row">
-          <a class="btn" href="#library">Buksan ang library</a>
-          <a class="btn line" href="#tools">Gamitin ang tools</a>
+          <a class="btn" href="#library">I-explore ang library</a>
+          <a class="btn line" href="#tools">I-try ang tools</a>
         </div>
       </div>
       <img class="hero-photo" src="assets/photos/hero.jpg" alt="Itim na tandang na pula ang palong" width="1280" height="1175">
@@ -51,51 +51,48 @@
       <div id="featuredList"></div>
     </section>
 
-    <section class="library" id="library">
-      <h2>Resource Library</h2>
-      <div class="controls">
-        <label class="field">Maghanap
-          <input id="q" type="search" placeholder="Hal. tubig, itlog, sisiw" autocomplete="off">
-        </label>
-        <label class="field">Yugto ng manok
-          <select id="stage"></select>
-        </label>
-      </div>
-      <div class="chips" id="types" role="group" aria-label="Uri ng resource"></div>
-      <p id="count" role="status"></p>
-      <div class="grid" id="grid"></div>
-      <div id="empty" hidden>
-        <p>Walang tumugma sa hinahanap mo.</p>
-        <button class="btn dark" id="reset">Ipakita lahat</button>
-      </div>
-    </section>
-
     <section class="academy" id="academy">
       <div class="ac-head">
         <h2>National Gamefowl Zootechnics &amp; Stockmanship Academy</h2>
-        <p>Ang mga PDF module ng NGZSA mula sa Black Rooster: <span id="acCount"></span>, nasa English. Libreng basahin ang Intro. Para sa mga subscriber ang iba.</p>
+        <p>Complete learning modules ng Black Rooster: <span id="acCount"></span>. Free basahin ang Intro. Mag-subscribe para ma-unlock ang iba.</p>
       </div>
-      <div class="ac-body">
-        <div class="modules" id="modules"></div>
-        <div class="viewer" id="viewer"></div>
-      </div>
+      <div class="books" id="modules"></div>
     </section>
 
     <section class="subscribe" id="subscribe">
       <div>
-        <h2>Buksan ang lahat ng PDF module</h2>
+        <h2>I-unlock ang lahat ng modules</h2>
         <ol>
-          <li>Ipadala ang pangalan at email mo.</li>
+          <li>I-send ang name at email mo.</li>
           <li>Iko-confirm ng Black Rooster team ang subscription mo.</li>
-          <li>Matatanggap mo sa email ang link. Sa email na iyon lang ito bubukas.</li>
+          <li>Matatanggap mo sa email ang link. Sa email account mo lang ito magbubukas.</li>
         </ol>
       </div>
       <div id="subBox"></div>
     </section>
 
+    <section class="library" id="library">
+      <h2>Resource Library</h2>
+      <div class="controls">
+        <label class="field">Search
+          <input id="q" type="search" placeholder="E.g. tubig, itlog, sisiw" autocomplete="off">
+        </label>
+        <label class="field">Stage ng manok
+          <select id="stage"></select>
+        </label>
+      </div>
+      <div class="chips" id="types" role="group" aria-label="Type ng resource"></div>
+      <p id="count" role="status"></p>
+      <div class="grid" id="grid"></div>
+      <div id="empty" hidden>
+        <p>Walang nag-match sa search mo.</p>
+        <button class="btn dark" id="reset">Ipakita ang lahat</button>
+      </div>
+    </section>
+
     <section class="tools" id="tools">
-      <h2>Tools na magagamit agad</h2>
-      <p class="sub">Halimbawa lang ang mga numerong nakalagay. Palitan ng sa iyo.</p>
+      <h2>Free tools na magagamit mo agad</h2>
+      <p class="sub">Sample lang ang mga number dito. Palitan mo ng sarili mong data.</p>
       <div class="tool-grid" id="toolGrid"></div>
     </section>
 
@@ -104,15 +101,15 @@
         <h2>Premier in gamefowl sports and performance nutrition</h2>
       </div>
       <div>
-        <p>Black Rooster ang katuwang ng mga nag-aalaga ng gamefowl, mula Quezon City para sa buong bansa. Ginawa ang Learning Center para may mapuntahan kang malinaw na gabay sa araw-araw na alaga.</p>
-        <p>Para sa mga produkto, balita at bagong video, sundan kami sa Facebook.</p>
+        <p>Partner mo ang Black Rooster sa pag-aalaga ng gamefowl, from Quezon City para sa buong Pilipinas. Ginawa namin ang Learning Center para may clear na guide ka sa daily na alaga.</p>
+        <p>For products, updates at new videos, i-follow kami sa Facebook.</p>
       </div>
     </section>
 
     <section class="cta" id="contact">
-      <h2>Abutin ang kundisyong gusto mo</h2>
-      <p>May tanong sa alaga o sa produkto? Kausapin ang Black Rooster team.</p>
-      <a class="btn dark" href="https://www.facebook.com/blackroosterinc" target="_blank" rel="noopener">Mag-message sa Facebook</a>
+      <h2>I-achieve ang kundisyong gusto mo</h2>
+      <p>May tanong ka ba sa alaga o sa products? I-message ang Black Rooster team.</p>
+      <a class="btn dark" href="https://www.facebook.com/blackroosterinc" target="_blank" rel="noopener">Message us sa Facebook</a>
       <p class="tag">#KUNDISYONGBLACKROOSTER</p>
     </section>
   </div>
@@ -125,8 +122,8 @@
     <img src="assets/shield.png" alt="" width="662" height="911">
     <img class="word" src="assets/wordmark.png" alt="Black Rooster" width="1532" height="500">
   </a>
-  <nav aria-label="Menu sa ibaba" id="footNav"></nav>
-  <p class="fine">Pangkalahatang gabay lamang ang nasa site na ito at hindi kapalit ng payo ng beterinaryo. Sundin ang label ng bawat produkto.</p>
+  <nav aria-label="Footer menu" id="footNav"></nav>
+  <p class="fine">General guide lang ang content ng site na ito at hindi kapalit ng advice ng veterinarian. Sundin ang label ng bawat product.</p>
   <p class="fine">© <span id="yr"></span> Black Rooster Inc.</p>
 </footer>
 
