@@ -82,12 +82,10 @@ $("#toolGrid").innerHTML = RESOURCES.filter(r => r.type === "tool").map(r => too
 startTools($("#toolGrid"));
 
 /* ---------- academy ---------- */
-$("#acCount").textContent = `${MODULES.length} PDF, ${MODULES.reduce((n, m) => n + m.pages, 0)} pages`;
+$("#acCount").textContent = `${MODULES.length} modules, ${MODULES.reduce((n, m) => n + m.pages, 0)} pages`;
 const moduleNo = m => m.no === "Intro" ? "Intro" : "Module " + m.no;
 const lockIcon = '<svg class="lock-icon" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 8V5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1 8h14v10H1z" fill="currentColor"/></svg>';
-$("#modules").innerHTML = MODULES.map(m => `<a class="book" href="#/${m.id}">
-  <span class="book-cover"><img src="${m.cover}" alt="" width="440" height="660" loading="lazy"><span class="badge ${m.file ? "free" : ""}">${m.file ? "Free" : lockIcon + "Subscriber"}</span></span>
-  <span class="book-no">${safe(moduleNo(m))}</span><h3>${safe(m.title)}</h3><span class="book-meta">PDF, ${m.pages} pages</span></a>`).join("");
+$("#modules").innerHTML = MODULES.map(m => `<a href="#/${m.id}"><span class="no">${m.no}</span><span class="what"><h3>${safe(m.title)}</h3><span>${safe(m.intro)}</span></span><span class="pp">${m.pages} pages</span><span class="tagged ${m.file ? "free" : ""}">${m.file ? "Free" : "Subscriber"}</span></a>`).join("");
 
 const messageFB = `<a class="btn dark" href="${FB}" target="_blank" rel="noopener">Message us sa Facebook</a>`;
 $("#subBox").innerHTML = !SUBSCRIBE_URL ? `<h3>Mag-subscribe via Facebook</h3><p>I-message ang Black Rooster team at i-send ang name at Gmail mo para ma-activate ang access.</p>${messageFB}` : `
